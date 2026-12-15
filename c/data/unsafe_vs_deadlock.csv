@@ -1,0 +1,6 @@
+early_pct,went_unsafe_pct,deadlock_pct,unsafe_but_finished_pct,banker_denied_per_run
+0,86.1,86.1,0.0,4.21
+25,86.7,72.8,16.0,4.96
+50,87.0,57.0,34.5,5.87
+75,89.9,39.7,55.8,7.26
+100,92.7,18.7,79.8,8.76

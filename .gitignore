@@ -1,0 +1,7 @@
+node_modules/
+web/dist/
+banker
+banker.exe
+my_output.txt
+*.o
+.DS_Store

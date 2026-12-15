@@ -1,0 +1,7 @@
+workload,policy,deadlock_pct,util_pct,avg_steps,denied_per_run,avg_longest_wait,max_longest_wait,errors
+W1,naive,24.8,39.3,45,0.0,3.4,19,0
+W1,banker,0.0,30.3,48,0.5,4.0,19,0
+W2,naive,86.4,65.4,186,0.0,12.2,23,0
+W2,banker,0.0,36.8,218,4.3,15.7,44,0
+W3,naive,100.0,79.1,0,0.0,0.0,0,0
+W3,banker,0.0,38.2,1123,28.1,50.9,90,0

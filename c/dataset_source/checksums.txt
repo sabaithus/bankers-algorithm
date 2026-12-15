@@ -1,0 +1,6 @@
+eae977d521bc6ed5d8deef56f1e06009d41844d4eb9a7e308e610d68e1b10f18 *task_events/part-00000-of-00500.csv.gz
+841254d3bc4199c26c82890dcd6bc87fcfb1ff23d75be8e39f0337f0ed1c6e28 *task_usage/part-00000-of-00500.csv.gz
+
+Our downloaded files:
+eae977d521bc6ed5d8deef56f1e06009d41844d4eb9a7e308e610d68e1b10f18  part-00000-of-00500.csv.gz
+841254d3bc4199c26c82890dcd6bc87fcfb1ff23d75be8e39f0337f0ed1c6e28  task_usage_00000.csv.gz

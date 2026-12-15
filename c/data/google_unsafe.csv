@@ -1,0 +1,3 @@
+need,groups,went_unsafe_pct,deadlock_pct,unsafe_but_finished_pct,banker_denied_per_run
+real,4302,5.9,0.8,86.2,0.27
+worst_case,4302,20.8,20.8,0.0,0.52
