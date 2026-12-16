@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Select } from "../components/Select";
+import { NumInput } from "../components/NumInput";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertTriangle, Copy, Dice5, Download, FileJson, Minus, Plus, Undo2, Upload, Check, X, Send } from "lucide-react";
 import { SectionHead, Reveal } from "../components/Reveal";
@@ -39,7 +40,6 @@ export function Simulator() {
   useEffect(() => { save(KEY, s); }, [s]);
 
   const edit = (f: (x: BankState) => void) => setS(prev => { const x = clone(prev); f(x); return x; });
-  const num = (v: string) => Math.max(-99, Math.min(999, parseInt(v) || 0));
   const resize = (nn: number, mm: number) => edit(x => {
     while (x.total.length < mm) { x.total.push(6); x.maximum.forEach(r => r.push(1)); x.allocation.forEach(r => r.push(0)); }
     x.total.length = mm; x.maximum.forEach(r => (r.length = mm)); x.allocation.forEach(r => (r.length = mm));
@@ -130,16 +130,16 @@ export function Simulator() {
                   {s.maximum.map((row, i) => (
                     <motion.tr key={i} layout initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }}>
                       <td className="num font-bold pr-3">P{i + 1}</td>
-                      {row.map((v, j) => <td key={"m" + j}><input type="number" className="cell" value={v} aria-label={`Max P${i + 1} ${L(j, m)}`} aria-invalid={bad(i, j)} onChange={e => edit(x => { x.maximum[i][j] = num(e.target.value); })} /></td>)}
+                      {row.map((v, j) => <td key={"m" + j}><NumInput className="cell" value={v} min={-99} max={999} aria-label={`Max P${i + 1} ${L(j, m)}`} aria-invalid={bad(i, j)} onChange={nv => edit(x => { x.maximum[i][j] = nv; })} /></td>)}
                       <td />
-                      {s.allocation[i].map((v, j) => <td key={"a" + j}><input type="number" className="cell" value={v} aria-label={`Allocation P${i + 1} ${L(j, m)}`} aria-invalid={bad(i, j)} onChange={e => edit(x => { x.allocation[i][j] = num(e.target.value); })} /></td>)}
+                      {s.allocation[i].map((v, j) => <td key={"a" + j}><NumInput className="cell" value={v} min={-99} max={999} aria-label={`Allocation P${i + 1} ${L(j, m)}`} aria-invalid={bad(i, j)} onChange={nv => edit(x => { x.allocation[i][j] = nv; })} /></td>)}
                       <td />
                       {d.need[i].map((v, j) => <td key={"n" + j} className={`num text-center font-bold w-[3.1rem] ${v < 0 ? "text-bad" : "text-safe"}`}>{v}</td>)}
                     </motion.tr>
                   ))}
                   <tr>
                     <td className="text-[12px] text-dim pr-3 pt-3">Total t</td>
-                    {s.total.map((v, j) => <td key={"t" + j} className="pt-3"><input type="number" className="cell" value={v} aria-label={`Total ${L(j, m)}`} onChange={e => edit(x => { x.total[j] = num(e.target.value); })} /></td>)}
+                    {s.total.map((v, j) => <td key={"t" + j} className="pt-3"><NumInput className="cell" value={v} min={-99} max={999} aria-label={`Total ${L(j, m)}`} onChange={nv => edit(x => { x.total[j] = nv; })} /></td>)}
                     <td />
                     <td colSpan={m} className="text-[12px] text-dim text-right pr-2 pt-3">Available a</td>
                     <td />
@@ -189,7 +189,7 @@ export function Simulator() {
               <span className="text-dim">asks for</span>
               {rq.map((v, j) => (
                 <label key={j} className="flex items-center gap-1.5 text-[13px] text-dim">{L(j, m)}
-                  <input type="number" min={0} className="cell" value={v} aria-label={`Request ${L(j, m) || "units"}`} onChange={e => { const r = [...rq]; r[j] = Math.max(0, parseInt(e.target.value) || 0); setRq(r); setRes(null); }} />
+                  <NumInput min={0} max={999} className="cell" value={v} aria-label={`Request ${L(j, m) || "units"}`} onChange={nv => { setRq(r => { const c = [...r]; c[j] = nv; return c; }); setRes(null); }} />
                 </label>
               ))}
               <button className="btn btn-acc" onClick={ask} disabled={problems.length > 0}><Send size={16} /> Check request</button>

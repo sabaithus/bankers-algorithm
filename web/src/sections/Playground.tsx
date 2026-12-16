@@ -6,6 +6,7 @@ import { Select } from "../components/Select";
 import { createRun, isSafe, SEEDS, type Run, type RunEvent, type Scenario } from "../core/banker";
 import { GOOGLE_TASKS } from "../data/googleTasks";
 import { useInterval } from "../hooks/useInterval";
+import { NumInput } from "../components/NumInput";
 
 const SC: Record<string, { label: string; sc: Scenario }> = {
   small: { label: "Small · 4 processes, 2 types, 8 units", sc: { type: "random", n: 4, m: 2, t: 8 } },
@@ -266,7 +267,7 @@ export function Playground() {
                 options={Object.entries(SC).map(([k, v]) => ({ value: k, label: v.label.split(" · ")[0], hint: v.label.split(" · ")[1] }))} />
             </div>
             <label className="grid gap-1 text-[13px] text-dim">{SC[key].sc.type === "google" ? "Real group" : "Seed number k"}
-              <input type="number" min={0} className="field w-24 num" value={seed} onChange={e => setSeed(Math.max(0, parseInt(e.target.value) || 0))} />
+              <NumInput min={0} max={999999} className="field w-24 num" aria-label="Seed" value={seed} onChange={setSeed} />
             </label>
             <label className="grid gap-1 text-[13px] text-dim">Speed · {speed} steps/s
               <input type="range" min={1} max={20} value={speed} onChange={e => setSpeed(+e.target.value)} className="w-32 h-10" />

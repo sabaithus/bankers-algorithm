@@ -7,6 +7,7 @@ import { ColumnChart, LineChart, PairCard } from "../components/Charts";
 import { RESULTS } from "../data/results";
 import { GOOGLE_TASKS } from "../data/googleTasks";
 import { SEEDS, simulate, type Scenario } from "../core/banker";
+import { NumInput } from "../components/NumInput";
 
 const MAP = [["Process", "one real task"], ["Resource types", "memory, disk"], ["Max (declared first)", "the task’s request"], ["Real need", "its real peak usage"], ["Total t", "40–80% of the group’s Max"]];
 const GROUPS = Math.floor(GOOGLE_TASKS.length / 40);
@@ -40,7 +41,7 @@ function Lab() {
     chunk();
   };
   const num = (label: string, v: number, set: (x: number) => void, lo: number, hi: number) => (
-    <label className="grid gap-1 text-[14px] text-dim">{label}<input type="number" className="field num" value={v} min={lo} max={hi} onChange={e => set(Math.max(lo, Math.min(hi, parseInt(e.target.value) || lo)))} /></label>
+    <label className="grid gap-1 text-[14px] text-dim">{label}<NumInput className="field num" value={v} min={lo} max={hi} onChange={set} /></label>
   );
   const pct = (x: number) => x.toFixed(1) + "%";
   return (
