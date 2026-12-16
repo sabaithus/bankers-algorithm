@@ -267,7 +267,7 @@ export function Playground() {
                 options={Object.entries(SC).map(([k, v]) => ({ value: k, label: v.label.split(" · ")[0], hint: v.label.split(" · ")[1] }))} />
             </div>
             <label className="grid gap-1 text-[13px] text-dim">{SC[key].sc.type === "google" ? "Real group" : "Seed number k"}
-              <NumInput min={0} max={999999} className="field w-24 num" aria-label="Seed" value={seed} onChange={setSeed} />
+              <NumInput min={0} max={SC[key].sc.type === "google" ? GROUPS - 1 : 999999} className="field w-24 num" aria-label="Seed" value={seed} onChange={setSeed} />
             </label>
             <label className="grid gap-1 text-[13px] text-dim">Speed · {speed} steps/s
               <input type="range" min={1} max={20} value={speed} onChange={e => setSpeed(+e.target.value)} className="w-32 h-10" />

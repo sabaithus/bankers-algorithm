@@ -49,7 +49,7 @@ function Lab() {
       <h3 className="mb-1">Run it yourself: banker vs naive</h3>
       <p className="text-[15px]">Same seeds as banker.c, so 1,000 runs of W1–W3 and all 4,302 real groups give exactly the numbers above.</p>
       <div className="flex flex-wrap gap-2 mb-3">
-        <button className={`btn ${mode === "google" ? "btn-acc" : ""}`} onClick={() => { setMode("google"); setRuns(GROUPS); }}>Real Google tasks</button>
+        <button className={`btn ${mode === "google" ? "btn-acc" : ""}`} onClick={() => { setMode("google"); setRuns(GROUPS); setN(x => Math.min(20, Math.max(2, x))); }}>Real Google tasks</button>
         <button className={`btn ${mode === "random" ? "btn-acc" : ""}`} onClick={() => { setMode("random"); setRuns(1000); }}>Random workload</button>
         {mode === "random" && [[5, 3, 10], [10, 4, 12], [20, 5, 15]].map(([a, b, c], i) => <button key={i} className="btn" onClick={() => { setN(a); setM(b); setT(c); setEarly(0); setRuns(1000); }}>W{i + 1} · {a} processes</button>)}
       </div>
