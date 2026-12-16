@@ -56,7 +56,7 @@ function Lab() {
       <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
         {num(mode === "google" ? "Tasks per group" : "Processes", n, setN, 2, mode === "google" ? 20 : 40)}
         {mode === "random" ? <>{num("Resource types", m, setM, 1, 8)}{num("Units of each type", t, setT, 4, 50)}{num("Finish below max (%)", early, setEarly, 0, 100)}</> : <>
-          {num("Machine size (% of declared)", load, setLoad, 20, 100)}
+          {num("Machine size (% of declared)", load, setLoad, 0, 1000)}
           <div className="grid gap-1 text-[14px] text-dim">Tasks use<Select label="Tasks use" value={worst ? 1 : 0} onChange={v => setWorst(v === 1)} options={[{ value: 0, label: "their real usage" }, { value: 1, label: "their full max (worst case)" }]} /></div></>}
         {num(mode === "google" ? "Groups" : "Runs", runs, setRuns, 10, mode === "google" ? GROUPS : 5000)}
       </div>
